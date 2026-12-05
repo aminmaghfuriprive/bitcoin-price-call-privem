@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bitcoin Price Call entrypoint (v2): writes one short forecast to entry.txt.
+"""Bitcoin Price Call entrypoint (v3, candidate D1): writes one short forecast to entry.txt.
 
 The forecast is a constant string: the sandbox runs with no network, so the
 text is composed in advance and written verbatim to the output file.
@@ -7,14 +7,16 @@ text is composed in advance and written verbatim to the output file.
 
 import os
 
-# Derivation, checked against live data on 4 Dec 2026 ~22:00 WIB: the crash ran
-# from a $59,400 high to a $50,114 low, a $9,286 drop; half of that is $4,643,
-# and $50,114 plus $4,643 is $54,757, rounded to the $54,800 call.
+# Derivation, checked against live data on 5 Dec 2026 ~09:30 WIB: the 24-hour
+# crash ran from $52,648.93 to $41,903.26, a $10,745.67 range; 38.2% of that
+# range above the low is $41,903.26 + 0.382 x $10,745.67 = $46,008.11, rounded
+# to the $46,000 call — just under the tested $46,091 bounce high.
 FORECAST = (
-    "BTC: $54,800 at 21:00 WIB, 5 Dec 2026. "
-    "The $59,400-to-$50,114 crash spans $9,286; halfway back is $54,757, so $54,800. "
-    "The jobs miss (-6,000 vs +86,000) failed to break $50,000. "
-    "A close below $50,114 voids it."
+    "BTC: $46,000 at 21:00 WIB, 5 Dec 2026. "
+    "The $52,649-to-$41,903 crash spans $10,746; a 38.2% retracement is $46,008, "
+    "just under the $46,091 bounce high, so $46,000. "
+    "Quantum fear and $715.6M ETF outflows on 3 Dec cap the rebound. "
+    "A close below $43,007 voids it."
 )
 
 
